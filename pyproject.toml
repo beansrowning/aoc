@@ -1,0 +1,9 @@
+[project]
+name = "aoc"
+version = "0.1.0"
+description = "Advent of Code"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "radian>=0.8.0",
+]
