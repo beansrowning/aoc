@@ -62,7 +62,8 @@ stopifnot(
 part1 <- strsplit(scan(data_file, character()), "")[[1]]
 
 ans1 <- move(c("r", part1))
-# 3544
+
+print(ans1)
 
 # === Part 2 ==============================================================================
 # OK, now we have to sort things, it sounds like...
@@ -136,7 +137,7 @@ stopifnot(
 )
 
 ans2 <- sorted_move_final(part1)
-# 5683
+print(ans2)
 
 
 # === Another way ====================================

@@ -47,7 +47,7 @@ multiply_most_common <- function(data, n = 3) {
 }
 
 ans <- multiply_most_common(input_data)
-# 206750750
+print(ans)
 
 # --- Part 2 -----------------------------------------------
 # Pretty easy, we just sort the opposite direction
@@ -75,4 +75,4 @@ multiply_least_common <- function(data, n = 3) {
 }
 
 ans2 <- multiply_least_common(input_data)
-# 25145320
+print(ans2)
