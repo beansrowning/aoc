@@ -137,3 +137,36 @@ stopifnot(
 
 ans2 <- sorted_move_final(part1)
 # 5683
+
+
+# === Another way ====================================
+waypoints <- c("r", "o", "y", "g", "b", "v")
+
+# I think this is tricky in R because python can just do waypoints[idx:] + waypoints [:idx],
+# but in R we can't index that way, which is why I struggled to figure it out
+costs <- function(waypoint) {
+    idx <- which(waypoints == waypoint)
+    return(
+        setNames(
+            c(6, 1, 2, 3, 4, 5),
+            c(
+                waypoints[seq(idx, length(waypoints))],
+                waypoints[if (idx > 1) seq(1, idx - 1) else 0]
+            )
+        )
+    )
+}
+
+new_move <- \(prog) sum(vapply(seq_len(length(prog) - 1), \(i) costs(prog[i])[prog[i + 1]], double(1)))
+
+# Checking them all
+stopifnot(
+    new_move(sample1) == 16,
+    new_move(sample2) == 11,
+    new_move(sample3) == 30,
+    new_move(sample4) == 35
+)
+
+stopifnot(new_move(c("r", part1)) == ans1)
+
+# I'd use the same sort-and-pop technique probably, so not worth rewriting.
