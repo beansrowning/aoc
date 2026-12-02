@@ -142,8 +142,11 @@ ans2 <- sorted_move_final(part1)
 # === Another way ====================================
 waypoints <- c("r", "o", "y", "g", "b", "v")
 
-# I think this is tricky in R because python can just do waypoints[idx:] + waypoints [:idx],
+# I think this is tricky in R because python can just do waypoints[idx:] + waypoints[:idx],
 # but in R we can't index that way, which is why I struggled to figure it out
+
+# I think we can exploit the fact that if you just order the waypoint names
+# the distance values can actually stay constant
 costs <- function(waypoint) {
     idx <- which(waypoints == waypoint)
     return(
